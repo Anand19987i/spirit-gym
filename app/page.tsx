@@ -1,69 +1,93 @@
-import Image from "next/image";
+import About from "@/components/About";
+import Benefits from "@/components/Benefits";
+import Facilities from "@/components/Facilities";
+import Faq from "@/components/Faq";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import JoinCta from "@/components/JoinCta";
+import LocationContact from "@/components/LocationContact";
+import Navbar from "@/components/Navbar";
+import Pricing from "@/components/Pricing";
+import ProgramsCursorHover, {
+  type CursorHoverItem,
+} from "@/components/ProgramsCursorHover";
+import Testimonials from "@/components/Testimonials";
+import Trainers from "@/components/Trainers";
 
-export default function Home() {
+const PROGRAMS: CursorHoverItem[] = [
+  {
+    id: "strength",
+    title: "Strength & Hypertrophy",
+    description:
+      "Progressive overload with free weights, machines, and coach-led form checks for muscle and strength.",
+    image:
+      "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80",
+    alt: "Athlete performing a barbell lift for strength and hypertrophy",
+  },
+  {
+    id: "cardio",
+    title: "High-Intensity Cardio",
+    description:
+      "Conditioning work that raises capacity — available on Gym + Cardio memberships.",
+    image:
+      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80",
+    alt: "High-intensity cardio training on gym floor",
+  },
+  {
+    id: "functional",
+    title: "Functional Cross-Training",
+    description:
+      "Athletic movement patterns with kettlebells, bodyweight circuits, and floor conditioning.",
+    image:
+      "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80",
+    alt: "Functional cross-training workout with sleds and turf",
+  },
+  {
+    id: "combat",
+    title: "Combat & MMA Style Conditioning",
+    description:
+      "High-energy drills that build grit, footwork, and fight-ready fitness with coach support.",
+    image:
+      "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1200&q=80",
+    alt: "Combat and MMA training session",
+  },
+  {
+    id: "recovery",
+    title: "Recovery & Mobility",
+    description:
+      "Stretching, mobility, and recovery habits that keep you training longer without burnout.",
+    image:
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80",
+    alt: "Athlete stretching during a recovery and mobility session",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <ProgramsCursorHover
+          sectionId="programs"
+          theme="yellow"
+          layout="list"
+          eyebrow="Programs & Workouts"
+          heading="Train With Purpose Across Every Discipline"
+          subheading="Hover any program to preview the energy on the floor — then pick the path that matches your goals."
+          items={PROGRAMS}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Benefits />
+        <Facilities />
+        <Pricing />
+        <Trainers />
+        <Testimonials />
+        <Faq />
+        <JoinCta />
+        <LocationContact />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

@@ -3,6 +3,7 @@
 import MagneticButton from "@/components/MagneticButton";
 import { SPIRIT_WHATSAPP_URL } from "@/lib/contact";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
@@ -55,9 +56,17 @@ export default function Navbar() {
         <motion.a
           href="#top"
           style={{ scale: logoScale }}
-          className="font-display logo-glow text-lg font-bold tracking-tight text-spirit-white md:text-xl"
+          className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-spirit-white transition-opacity hover:opacity-90 md:text-xl"
         >
-          Spirit Gym
+          <Image
+            src="/logo-1.png"
+            alt="Spirit Gym Logo"
+            width={36}
+            height={36}
+            className="h-9 w-auto object-contain"
+            priority
+          />
+          <span className="logo-glow">Spirit Gym</span>
         </motion.a>
 
         <ul className="hidden items-center gap-1 lg:flex">

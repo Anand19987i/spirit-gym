@@ -2,6 +2,7 @@
 
 import { SPIRIT_PHONE_DISPLAY, SPIRIT_WHATSAPP_URL } from "@/lib/contact";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const FOOTER_LINKS = {
   Explore: [
@@ -41,8 +42,15 @@ export default function Footer() {
           <motion.div
             variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
           >
-            <a href="#top" className="font-display logo-glow text-2xl font-bold">
-              Spirit Gym
+            <a href="#top" className="flex items-center gap-3 font-display text-2xl font-bold">
+              <Image
+                src="/logo-1.png"
+                alt="Spirit Gym Logo"
+                width={40}
+                height={40}
+                className="h-10 w-auto object-contain"
+              />
+              <span className="logo-glow">Spirit Gym</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-spirit-muted">
               Strength and cardio training in Ambernath with male and female
